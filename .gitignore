@@ -1,0 +1,157 @@
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+sdist/
+wheels/
+share/python-wheels/
+*.egg-info/
+*.egg
+MANIFEST
+.installed.cfg
+
+# ---------------------------------------------------------------------------
+# Virtual environments & dependency tooling
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.uv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ---------------------------------------------------------------------------
+# Secrets & configuration
+# .env is always ignored; .env.example is committed and IS the documentation.
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.toml
+.databrickscfg
+
+# ---------------------------------------------------------------------------
+# Testing, typing & linting caches
+# ---------------------------------------------------------------------------
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.cover
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# ---------------------------------------------------------------------------
+# Databricks
+# ---------------------------------------------------------------------------
+.databricks/
+*.dbc
+
+# ---------------------------------------------------------------------------
+# Notebooks
+# ---------------------------------------------------------------------------
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# ---------------------------------------------------------------------------
+# IDEs & editors
+# JetBrains: the whole directory is ignored. If the team wants to share run
+# configs or code style, un-ignore just those paths rather than tracking all
+# of .idea/: workspace.xml churns on every window move.
+# ---------------------------------------------------------------------------
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/__builtins__.pyi
+*.sublime-project
+*.sublime-workspace
+.spyderproject
+.ropeproject
+
+# ---------------------------------------------------------------------------
+# OS cruft
+# ---------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Data
+# assets/ holds small, committed sample data. Real datasets live in Unity
+# Catalog or a volume, never in the repo. Anything under assets/data/ is
+# treated as local scratch and ignored, keeping a large download from being
+# committed by reflex.
+# ---------------------------------------------------------------------------
+assets/data/
+*.parquet
+*.avro
+*.orc
+*.db
+*.sqlite
+*.sqlite3
+!assets/**/sample_*
+!assets/**/fixtures/**
+
+# ---------------------------------------------------------------------------
+# Scratch & local-only work
+# ---------------------------------------------------------------------------
+scratch/**
+!scratch/README.md
+**/explorations/**
+!**/explorations/README.md
+reports/
+logs/
+*.log
+tmp/
+.cache/
+
+# Kill switch local ledger
+.kill_switch/
+ui/node_modules/
+
+# Local, workspace-specific agent manifest (synced to the app by the bundle)
+assets/agents.local.yaml
+
+# Local working material and editor settings, kept out of the published repo
+.claude/
+.agents/
+AGENTS.md
+CLAUDE.md
+prds/
+PRODUCT.md
+fixtures/
+ui/tsconfig.tsbuildinfo
+.vscode/__builtins__.pyi
+docs/ug-agent-kill-switch-writeup-v1.html
+docs/demo/record_demo.py
+.vscode/
+.brickwork/

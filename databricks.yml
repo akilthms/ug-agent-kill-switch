@@ -1,0 +1,43 @@
+# Declarative Automation Bundle for the UG Agent Kill Switch.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+#
+# The workspace comes from your Databricks CLI profile (-p). `uv run ks ops deploy` passes the two
+# variables below from your .env (KS_SCOPES, KS_WAREHOUSE_ID), so nothing workspace-specific is
+# committed here.
+bundle:
+  name: ug_agent_kill_switch
+  uuid: 598f1f1b-7a26-45d4-9c02-7868a3a94048
+
+include:
+  - resources/*.yml
+
+sync:
+  # ui/dist and the local agent manifest are gitignored, but the app needs them, so sync them.
+  include:
+    - ui/dist/**
+    - requirements.txt
+    - assets/agents.local.yaml
+  exclude:
+    - ui/node_modules/**
+    - .venv/**
+    - .kill_switch/**
+
+variables:
+  scopes:
+    description: Comma-separated catalog.schema list the kill switch governs (KS_SCOPES). The first holds the deny function and ledger.
+    default: main.agent_kill_switch
+  warehouse_id:
+    description: SQL warehouse for the kill ledger table (KS_WAREHOUSE_ID).
+
+targets:
+  dev:
+    # Development mode prefixes deployed resources with '[dev your_name]'.
+    mode: development
+    default: true
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    permissions:
+      - user_name: ${workspace.current_user.userName}
+        level: CAN_MANAGE

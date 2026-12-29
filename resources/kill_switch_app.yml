@@ -1,0 +1,27 @@
+# The kill switch GUI. Runs as its own service principal, which needs MANAGE on the governed
+# schemas (run `uv run ks ops setup` once after the first deploy).
+resources:
+  apps:
+    kill_switch_app:
+      name: ug-agent-kill-switch
+      description: "Agent kill switch for Unity Gateway: revoke, suspend, and deny agents at every level."
+      source_code_path: ../
+      config:
+        command: ["uvicorn", "ug_agent_kill_switch.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--app-dir", "src"]
+        env:
+          - name: KS_BACKEND
+            value: databricks
+          - name: KS_SCOPES
+            value: ${var.scopes}
+          - name: KS_WAREHOUSE_ID
+            value: ${var.warehouse_id}
+          # To restrict who can kill and restore, add KS_OPERATORS (comma-separated emails).
+      resources:
+        - name: sql-warehouse
+          description: Warehouse for the kill ledger table.
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+      permissions:
+        - level: CAN_MANAGE
+          user_name: ${workspace.current_user.userName}

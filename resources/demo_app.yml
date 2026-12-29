@@ -1,0 +1,8 @@
+# Optional: a stand-in agent front end, so the APPLICATION level (stop/start an app) is easy to
+# demonstrate. Delete this file to deploy only the kill switch.
+resources:
+  apps:
+    demo_store_copilot:
+      name: ks-demo-store-copilot
+      description: "Kill switch demo: stand-in store associate copilot that fronts the Store Ops agent."
+      source_code_path: ../demo_app

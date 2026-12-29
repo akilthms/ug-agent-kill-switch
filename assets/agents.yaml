@@ -1,0 +1,62 @@
+# Agent manifest for the kill switch.
+#
+# The Unity Gateway agent registry (agent services) is the source of truth for registered agents.
+# This file adds what the registry cannot express:
+#   * principals  - the identities an agent acts as (service principal application ids, or
+#                   account groups). PRINCIPAL- and AGENT-scoped kills cut exactly these.
+#   * resources   - the model services, MCP services, connections, apps, and serving endpoints an
+#                   agent calls. Their own dependencies (model service -> provider/foundation model,
+#                   MCP/agent service -> connection) are discovered automatically.
+#   * agents the registry does not hold: coding agents and applications.
+#
+# Resource references are KIND:name. Kinds: FOUNDATION_MODEL, MODEL_PROVIDER_SERVICE,
+# MODEL_SERVICE, MCP_SERVICE, CONNECTION, AGENT_SERVICE, APP, SERVING_ENDPOINT, SERVICE_PRINCIPAL.
+#
+# This committed copy is a SAMPLE: it describes a demo estate in main.agent_kill_switch with
+# placeholder service principal ids. Copy it to assets/agents.local.yaml (gitignored, synced to the
+# app, and preferred when present) and replace the schema and ids with your own agents.
+
+agents:
+  - name: store_ops_agent            # matches the registered agent service of the same name
+    kind: REGISTERED_AGENT
+    owner_team: Store Operations
+    description: Store Ops agent. Answers store pricing and stock questions and opens tickets.
+    principals:
+      - 00000000-0000-4000-8000-00000000a001   # SP ks-demo-store-ops-agent
+    resources:
+      - MODEL_SERVICE:main.agent_kill_switch.store_assistant_model
+      - MCP_SERVICE:main.agent_kill_switch.ticketing_mcp
+      - SERVICE_PRINCIPAL:00000000-0000-4000-8000-00000000a001
+
+  - name: pricing_agent
+    kind: REGISTERED_AGENT
+    owner_team: Merchandising
+    description: Pricing agent. Drafts markdown recommendations; uses the external partner model.
+    principals:
+      - 00000000-0000-4000-8000-00000000a002   # SP ks-demo-pricing-agent
+    resources:
+      - MODEL_SERVICE:main.agent_kill_switch.store_assistant_model
+      - MODEL_SERVICE:main.agent_kill_switch.partner_model
+      - SERVICE_PRINCIPAL:00000000-0000-4000-8000-00000000a002
+
+  - name: claude_code
+    kind: CODING_AGENT
+    owner_team: Developer Platform
+    description: >-
+      Claude Code and Codex routed through Unity Gateway. In production the principal is the
+      account group of developers; the demo uses a stand-in service principal.
+    principals:
+      - 00000000-0000-4000-8000-00000000a003   # SP ks-demo-claude-code
+    resources:
+      - MODEL_SERVICE:main.agent_kill_switch.coding_agent_model
+      - MCP_SERVICE:main.agent_kill_switch.ticketing_mcp
+
+  - name: store_copilot_app
+    kind: APPLICATION
+    owner_team: Store Operations
+    description: >-
+      Store associate copilot, a Databricks App that fronts the Store Ops agent. Killing it stops
+      the app; its service principal and the agent behind it are found automatically.
+    root: APP:ks-demo-store-copilot
+    resources:
+      - AGENT_SERVICE:main.agent_kill_switch.store_ops_agent
